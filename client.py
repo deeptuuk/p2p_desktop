@@ -87,7 +87,7 @@ async def run_client(my_priv: str, my_pub: str, peer_pub: str):
         if not chunk:
             raise RuntimeError("Host disconnected")
         payload += chunk
-    sw, sh = proto.unpack_hello(header + payload)
+    sw, sh = proto.unpack_hello(payload)
     print(f"  收到屏幕尺寸: {sw}x{sh}")
     sock.sendall(proto.pack_ack())
 

@@ -1,6 +1,7 @@
 """UDP hole punching. Returns a connected UDP socket or raises."""
 import asyncio
 import socket
+import sys
 import time
 
 PUNCH_TIMEOUT = 15.0  # seconds
@@ -50,4 +51,4 @@ async def punch_and_connect(my_ip: str, my_port: int, peer_ip: str, peer_port: i
 
     print("打洞失败: 15秒内未收到对方UDP包")
     sock.close()
-    raise SystemExit(1)
+    sys.exit(1)

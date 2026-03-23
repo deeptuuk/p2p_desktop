@@ -408,7 +408,7 @@ class SignalingPool:
                     return
                 rumor, sender = rumor_data
                 sender_hex = sender if isinstance(sender, str) else sender
-                if sender_hex == self._peer_pub:
+                if self._peer_pub is None or sender_hex == self._peer_pub:
                     try:
                         info = json.loads(rumor.get("content", ""))
                         if info.get("role") == "hole_punch":
@@ -430,7 +430,7 @@ async def signaling_exchange(
     """
     pool = SignalingPool(my_priv, my_pub, peer_pub)
     await pool.start()
-    asyncio.create_task(pool.send_peer_info(my_ip, my_port))
+    await pool.send_peer_info(my_ip, my_port)
     peer_ip, peer_port = await pool.wait_for_peer_info(timeout=30)
     await pool.close()
     return peer_ip, peer_port
@@ -445,7 +445,7 @@ async def signaling_connect(
     """
     pool = SignalingPool(my_priv, my_pub, peer_pub)
     await pool.start()
-    asyncio.create_task(pool.send_peer_info(my_ip, my_port))
+    await pool.send_peer_info(my_ip, my_port)
     peer_ip, peer_port = await pool.wait_for_peer_info(timeout=30)
     await pool.close()
     return peer_ip, peer_port
