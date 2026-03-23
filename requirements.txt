@@ -1,0 +1,7 @@
+aiohttp
+secp256k1
+cryptography
+mss
+pyautogui
+pynput
+Pillow
